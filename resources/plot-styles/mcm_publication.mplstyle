@@ -1,0 +1,50 @@
+# Matplotlib Publication Style for COMAP MCM/ICM & APMCM Papers
+# Designed for 1:1 physical canvas sizing (textwidth = 6.5 in)
+
+font.family         : sans-serif
+font.sans-serif     : Helvetica Neue, Arial, Helvetica, DejaVu Sans
+font.size           : 8.8
+axes.titlesize      : 9.5
+axes.titleweight    : bold
+axes.labelsize      : 9.0
+xtick.labelsize     : 8.0
+ytick.labelsize     : 8.0
+legend.fontsize     : 7.8
+figure.titlesize    : 10.5
+
+axes.linewidth      : 0.75
+axes.edgecolor      : 334155
+axes.labelcolor     : 1E293B
+axes.axisbelow      : True
+axes.grid           : True
+axes.spines.top     : False
+axes.spines.right   : False
+
+grid.color          : CBD5E1
+grid.linestyle      : --
+grid.linewidth      : 0.45
+grid.alpha          : 0.55
+
+xtick.direction     : out
+ytick.direction     : out
+xtick.major.size    : 3.2
+ytick.major.size    : 3.2
+xtick.major.width   : 0.7
+ytick.major.width   : 0.7
+xtick.color         : 334155
+ytick.color         : 334155
+
+lines.linewidth     : 1.65
+lines.markersize    : 4.5
+
+legend.frameon      : True
+legend.facecolor    : white
+legend.edgecolor    : E2E8F0
+legend.framealpha   : 0.92
+
+figure.dpi          : 150
+savefig.dpi         : 300
+savefig.bbox        : tight
+savefig.pad_inches  : 0.04
+pdf.fonttype        : 42
+ps.fonttype         : 42
