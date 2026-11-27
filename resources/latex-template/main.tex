@@ -1,0 +1,106 @@
+% !TEX program = xelatex
+\documentclass[12pt]{article}
+
+% Switch style=classic (default journal minimalist) or style=modern (theme-accented contest)
+% Switch contest=APMCM | MCM | ICM
+\usepackage[style=classic,contest=APMCM]{mcm_apmcm_style}
+
+\teamnumber{apmcm2600001}
+\problemchosen{A}
+\contestyear{2026}
+\papertitle{Title of Your Award-Winning Mathematical Modeling Paper}
+
+\begin{document}
+
+% ============================================================================
+% 1. SUMMARY SHEET (Strictly Page 1 — Write LAST after all numbers are final!)
+% ============================================================================
+\begin{summarysheet}
+State the overarching real-world challenge in 1--2 crisp sentences and introduce your named unified framework, e.g., \textbf{Physics-Informed Multi-Scale Optimization Architecture (PIMOA)}.
+
+\textbf{For Task 1 (Baseline Mechanism),} we formulate a ... solved via ..., achieving an out-of-sample MAPE of \textbf{1.84\%} and reducing peak cost by \textbf{44.6\%} (from \textbf{\$5,029} to \textbf{\$2,784}).
+
+\textbf{For Task 2 (Constrained Extension),} ...
+
+\textbf{For Task 3 (Policy \& Scalability),} ...
+
+Global sensitivity analysis confirms objective deviations remain within \textbf{$\pm$2.1\%} under $\pm 15\%$ parameter perturbations, providing actionable decision support.
+
+\keywords{Mathematical Modeling; Mixed-Integer Optimization; Pareto Frontier; Monte Carlo Simulation; Sensitivity Analysis}
+\end{summarysheet}
+
+% ============================================================================
+% 2. TABLE OF CONTENTS (Page 2)
+% ============================================================================
+\begingroup
+\setlength{\parskip}{0.1em}
+\tableofcontents
+\endgroup
+\newpage
+
+% Optional for APMCM if resetting page 1 after TOC; keep commented for COMAP 25-page unified count:
+% \setcounter{page}{1}
+
+% ============================================================================
+% 3. MAIN BODY
+% ============================================================================
+\section{Introduction}
+\subsection{Problem Background and Motivation}
+Introduce concrete domain drivers with authoritative citations~\cite{iea2024grid}.
+
+\subsection{Problem Restatement and Our Work}
+Synthesize the core objectives and anchor with a full-width vector architecture diagram (\texttt{Figure 1}).
+
+\section{Assumptions and Mathematical Notations}
+\subsection{Fundamental Assumptions and Justifications}
+\begin{assumptionblock}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.4em]
+  \item \textbf{Assumption 1 (Concise Name):} Statement of assumption. \\
+  \textit{Justification:} Empirical or physical rationale bounding approximation error.
+\end{itemize}
+\end{assumptionblock}
+
+\subsection{Notations}
+% Insert grouped 3-column booktabs notation table here (Table caption ON TOP).
+
+\section{Model I: Descriptive Model Title}
+The governing energy balance satisfies
+\begin{equation}
+  P_{\mathrm{net}}(T) = \int_{0}^{\infty} I_{\mathrm{BB}}(\lambda, T)\,\varepsilon(\lambda)\diff\lambda,
+  \label{eq:sample}
+\end{equation}
+\noindent where $I_{\mathrm{BB}}(\lambda, T)$ denotes spectral radiance ($\unit{\watt\per\meter\squared\per\micro\meter}$).
+
+\section{Sensitivity, Robustness, and Limiting-Case Analysis}
+Analyze $\pm 10\%$ perturbations and verify analytical limiting behavior.
+
+\section{Model Evaluation and Policy Memorandum}
+\subsection{Strengths, Limitations, and Extensions}
+State objective strengths and honest boundary limitations.
+
+\subsection{Executive Memorandum}
+\begin{policybrief}
+  {Decision-Maker Title, Target Organization}
+  {Research Consulting Team \#\theteamnumber}
+  {November 2026}
+  {Actionable Strategy Based on Quantitative Modeling}
+Concise executive guidance translating mathematical thresholds into concrete policy milestones.
+\end{policybrief}
+
+% ============================================================================
+% 4. REFERENCES (Counted within 25-page core cap)
+% ============================================================================
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+% Lock core page counter right after References so AI Report does not inflate "Page X of Y"!
+\markendofcorepaper
+
+% ============================================================================
+% 5. REPORT ON USE OF AI (Exempt from COMAP 25-page limit)
+% ============================================================================
+\begin{aireport}
+Document AI tools, versions, human verification protocols, and representative prompts here.
+\end{aireport}
+
+\end{document}

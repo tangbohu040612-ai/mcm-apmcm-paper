@@ -1,0 +1,383 @@
+%% mcm_apmcm_style.sty
+%% Award-Grade Dual-Mode LaTeX Style for COMAP MCM/ICM & APMCM
+%% Supports:
+%%   \usepackage[style=classic,contest=APMCM]{mcm_apmcm_style}
+%%   \usepackage[style=modern,contest=MCM]{mcm_apmcm_style}
+%% Compatible with: tectonic (XeTeX), xelatex, lualatex, and pdflatex (Overleaf).
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mcm_apmcm_style}[2026/11/27 v1.1 Award-Grade MCM/ICM & APMCM Dual-Mode Style]
+
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{
+  family=mcmapmcm,
+  prefix=mcmapmcm@
+}
+\DeclareStringOption[classic]{style}   % classic | modern
+\DeclareStringOption[APMCM]{contest}   % APMCM | MCM | ICM
+\ProcessKeyvalOptions*
+
+\RequirePackage{iftex}
+\RequirePackage{ifthen}
+
+%% 1. Page Geometry (1.0 in balanced academic margins)
+\RequirePackage[
+  a4paper,
+  top=25.4mm,
+  bottom=25.4mm,
+  left=25.4mm,
+  right=25.4mm,
+  headheight=15pt,
+  headsep=10pt,
+  footskip=22pt
+]{geometry}
+
+%% 2. Fonts & Micro-Typography (Seamless Engine Detection)
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage{newtxtext}
+  \RequirePackage{newtxmath}
+  \RequirePackage{microtype}
+\else
+  \RequirePackage{amsmath,amssymb}
+  \RequirePackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{
+    \setmainfont{Times New Roman}
+  }{
+    \IfFontExistsTF{TeX Gyre Termes}{
+      \setmainfont{TeX Gyre Termes}
+    }{}
+  }
+  \IfFontExistsTF{Helvetica Neue}{
+    \setsansfont[Scale=MatchLowercase]{Helvetica Neue}
+  }{
+    \IfFontExistsTF{Arial}{
+      \setsansfont[Scale=MatchLowercase]{Arial}
+    }{}
+  }
+\fi
+
+\RequirePackage{setspace}
+\setstretch{1.16}
+\setlength{\parskip}{0.32em}
+\setlength{\parindent}{1.5em}
+
+%% 3. Essential Math, Units, Tables & Algorithm Packages
+\RequirePackage{mathtools}
+\RequirePackage{bm}
+\RequirePackage{siunitx}
+\sisetup{
+  detect-all,
+  per-mode=symbol
+}
+\@ifundefined{qty}{\newcommand{\qty}[2]{\SI{#1}{#2}}}{}
+\@ifundefined{unit}{\newcommand{\unit}[1]{\si{#1}}}{}
+
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
+\RequirePackage{threeparttable}
+\RequirePackage{array}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{enumitem}
+\RequirePackage[normalem]{ulem} % CRITICAL: [normalem] prevents underlined journal titles in BibTeX!
+\RequirePackage[ruled,vlined,linesnumbered]{algorithm2e}
+\DontPrintSemicolon
+\SetKwInput{KwIn}{Input}
+\SetKwInput{KwOut}{Output}
+
+%% Canonical Math Macros (ISO 80000-2 Upright Differentials & Operators)
+\newcommand{\diff}{\mathop{}\!\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\RMSE}{RMSE}
+\DeclareMathOperator{\MAPE}{MAPE}
+
+%% 4. Color System & Dual-Theme Definitions
+\RequirePackage[dvipsnames,table]{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+
+\definecolor{MCMNavy}{HTML}{1B365D}
+\definecolor{MCMTeal}{HTML}{008080}
+\definecolor{MCMSlate}{HTML}{334155}
+\definecolor{MCMLightBg}{HTML}{F4F7FA}
+\definecolor{MCMBorder}{HTML}{CBD5E1}
+\definecolor{MCMAccentCoral}{HTML}{D95F02}
+\definecolor{MCMRuleGrey}{HTML}{64748B}
+
+\newboolean{mcmapmcm@ismodern}
+\ifthenelse{\equal{\mcmapmcm@style}{modern}}{
+  \setboolean{mcmapmcm@ismodern}{true}
+  \colorlet{MCMLinkColor}{MCMNavy}
+  \colorlet{MCMMemoFrame}{MCMNavy}
+  \colorlet{MCMMemoTitle}{MCMNavy}
+}{
+  \setboolean{mcmapmcm@ismodern}{false}
+  \colorlet{MCMLinkColor}{black}
+  \colorlet{MCMMemoFrame}{black!75}
+  \colorlet{MCMMemoTitle}{black}
+}
+
+%% 5. Captions (Table ALWAYS Top, Figure ALWAYS Bottom)
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\captionsetup{
+  font={small},
+  labelfont={bf},
+  labelsep=period,
+  width=0.96\textwidth
+}
+\captionsetup[table]{
+  position=top,
+  aboveskip=4pt,
+  belowskip=5pt
+}
+\captionsetup[figure]{
+  position=bottom,
+  aboveskip=6pt,
+  belowskip=2pt
+}
+
+%% 6. Section Headings (Consistent Arabic Hierarchy + Anti-Orphan Protection)
+\RequirePackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.12\textheight}
+\ifthenelse{\boolean{mcmapmcm@ismodern}}{
+  \titleformat{\section}
+    {\normalfont\Large\bfseries\color{MCMNavy}}
+    {\thesection}{0.65em}{}
+    [\vspace{0.18em}{\color{MCMNavy!35}\titlerule[0.75pt]}]
+  \titleformat{\subsection}
+    {\normalfont\large\bfseries\color{MCMSlate}}
+    {\thesubsection}{0.55em}{}
+  \titleformat{\subsubsection}
+    {\normalfont\normalsize\bfseries\itshape\color{MCMSlate}}
+    {\thesubsubsection}{0.5em}{}
+}{
+  \titleformat{\section}
+    {\normalfont\Large\bfseries}
+    {\thesection}{0.65em}{}
+  \titleformat{\subsection}
+    {\normalfont\large\bfseries}
+    {\thesubsection}{0.55em}{}
+  \titleformat{\subsubsection}
+    {\normalfont\normalsize\bfseries\itshape}
+    {\thesubsubsection}{0.5em}{}
+}
+\titlespacing*{\section}{0pt}{1.05em plus 0.2em minus 0.1em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.8em plus 0.15em minus 0.1em}{0.28em}
+\titlespacing*{\subsubsection}{0pt}{0.6em plus 0.1em minus 0.08em}{0.2em}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+%% 7. Contest Metadata & Accurate Core-Page Tracking
+\newcommand{\theteamnumber}{0000000}
+\newcommand{\theproblemchosen}{A}
+\newcommand{\thecontestyear}{2026}
+\newcommand{\thepapertitle}{}
+
+\newcommand{\teamnumber}[1]{\renewcommand{\theteamnumber}{#1}}
+\newcommand{\problemchosen}[1]{\renewcommand{\theproblemchosen}{#1}}
+\newcommand{\contestyear}[1]{\renewcommand{\thecontestyear}{#1}}
+\newcommand{\papertitle}[1]{\renewcommand{\thepapertitle}{#1}}
+
+\newboolean{mcmapmcm@coremarked}
+\setboolean{mcmapmcm@coremarked}{false}
+\newcommand{\markendofcorepaper}{%
+  \ifthenelse{\boolean{mcmapmcm@coremarked}}{}{%
+    \label{CoreLastPage}%
+    \setboolean{mcmapmcm@coremarked}{true}%
+  }%
+}
+\AtEndDocument{%
+  \markendofcorepaper%
+}
+
+%% 8. Running Headers & Footers
+\RequirePackage{fancyhdr}
+\fancypagestyle{summarystyle}{
+  \fancyhf{}
+  \fancyhead[L]{\small Team \# \theteamnumber}
+  \fancyhead[R]{}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\fancypagestyle{mainstyle}{
+  \fancyhf{}
+  \fancyhead[L]{\small Team \# \theteamnumber}
+  \fancyhead[R]{\small Page \thepage\ of \pageref*{CoreLastPage}}
+  \fancyfoot[C]{}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\fancypagestyle{postcorestyle}{
+  \fancyhf{}
+  \fancyhead[L]{\small Team \# \theteamnumber}
+  \fancyhead[R]{\small Report on Use of AI (Post-Core Supplement)}
+  \fancyfoot[C]{\small AI-\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\pagestyle{mainstyle}
+
+%% 9. Official Summary Sheet Environment (Strictly Fits Page 1)
+\newenvironment{summarysheet}{%
+  \thispagestyle{summarystyle}%
+  \setcounter{page}{1}%
+  \begingroup
+  \setlength{\parskip}{0.34em}%
+  \setstretch{1.12}%
+  \vspace*{-0.6em}%
+  \begin{center}
+    \ifthenelse{\equal{\mcmapmcm@contest}{APMCM}}{%
+      \renewcommand{\arraystretch}{1.18}%
+      \begin{tabular}{|l|p{4.2cm}|}
+        \hline
+        \textbf{Team Number:} & \theteamnumber \\
+        \hline
+        \textbf{Problem Chosen:} & \textbf{\theproblemchosen} \\
+        \hline
+      \end{tabular}\\[0.45em]
+      {\rule{\textwidth}{1.5pt}}\\[0.3em]
+      {\normalsize \thecontestyear\ APMCM Summary Sheet}\\[0.25em]
+    }{%
+      \renewcommand{\arraystretch}{1.15}%
+      \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} c c c @{}}
+        \textbf{Problem Chosen} & \textbf{\thecontestyear\ \mcmapmcm@contest\ Summary Sheet} & \textbf{Team Control Number} \\
+        {\Large\bfseries\color{MCMNavy}\theproblemchosen} & & {\Large\bfseries\color{MCMNavy}\theteamnumber} \\
+      \end{tabular*}\\[0.25em]
+      {\rule{\textwidth}{1.4pt}}\\[0.3em]
+    }%
+    \ifthenelse{\equal{\thepapertitle}{}}{}{%
+      {\large\bfseries \thepapertitle}\\[0.2em]
+      {\normalsize\bfseries Summary}\\[0.1em]
+    }%
+  \end{center}
+}{%
+  \endgroup
+  \newpage
+  \pagestyle{mainstyle}%
+}
+
+\newcommand{\keywords}[1]{%
+  \vspace{0.3em}%
+  \noindent\textbf{Keywords:} #1\par
+}
+
+%% 10. Custom Semantic Blocks
+\newenvironment{assumptionblock}{%
+  \ifthenelse{\boolean{mcmapmcm@ismodern}}{%
+    \begin{tcolorbox}[
+      enhanced, breakable,
+      colback=MCMLightBg, colframe=MCMNavy,
+      boxrule=0pt, leftrule=2.6pt,
+      arc=1.5pt, left=8pt, right=8pt, top=5pt, bottom=5pt
+    ]
+  }{%
+    \par\vspace{0.15em}
+  }%
+}{%
+  \ifthenelse{\boolean{mcmapmcm@ismodern}}{%
+    \end{tcolorbox}
+  }{%
+    \par\vspace{0.15em}
+  }%
+}
+
+\newenvironment{keytakeaway}[1][Key Synthesis]{%
+  \ifthenelse{\boolean{mcmapmcm@ismodern}}{%
+    \begin{tcolorbox}[
+      enhanced,
+      colback=MCMLightBg, colframe=MCMTeal,
+      boxrule=0.6pt, leftrule=3pt,
+      title={\small\bfseries #1}, coltitle=white, colbacktitle=MCMNavy,
+      arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt
+    ]
+  }{%
+    \begin{tcolorbox}[
+      enhanced,
+      colback=white, colframe=MCMBorder,
+      boxrule=0.6pt, leftrule=2.2pt,
+      arc=0pt, left=8pt, right=8pt, top=5pt, bottom=5pt
+    ]
+    \noindent\textbf{#1.}\par\vspace{0.15em}
+  }%
+}{%
+  \end{tcolorbox}
+}
+
+%% 11. Stakeholder Policy Brief / Memorandum Environment
+\newenvironment{policybrief}[4]{%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=white,
+    colframe=MCMMemoFrame,
+    boxrule=0.9pt,
+    arc=2pt,
+    left=11pt, right=11pt, top=8pt, bottom=8pt
+  ]
+  \begin{center}
+    {\large\bfseries\color{MCMMemoTitle} MEMORANDUM}
+  \end{center}
+  \vspace{-0.35em}
+  \noindent\rule{\linewidth}{1.0pt}\\[0.25em]
+  \begingroup
+  \small\renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\linewidth}{@{} l X @{}}
+    \textbf{TO:}      & #1 \\
+    \textbf{FROM:}    & #2 \\
+    \textbf{DATE:}    & #3 \\
+    \textbf{SUBJECT:} & \textbf{#4} \\
+  \end{tabularx}
+  \endgroup\\[0.2em]
+  \noindent\rule{\linewidth}{0.6pt}\\[0.4em]
+}{%
+  \end{tcolorbox}
+}
+
+%% 12. Post-Core Report on Use of AI Environment
+\newenvironment{aireport}{%
+  \markendofcorepaper
+  \newpage
+  \pagestyle{postcorestyle}
+  \setcounter{page}{1}
+  \begin{center}
+    {\LARGE\bfseries Report on Use of AI}
+  \end{center}
+  \vspace{0.25em}
+}{%
+  \clearpage
+}
+
+\newtcolorbox{aiquerybox}[1]{
+  enhanced, breakable,
+  colback=MCMLightBg, colframe=MCMBorder,
+  boxrule=0.6pt, arc=2pt,
+  title={\small\bfseries #1},
+  coltitle=MCMSlate, colbacktitle=MCMBorder!45,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fontupper=\small
+}
+
+%% 13. Citations, Breakable URLs & Hyperlinks
+\RequirePackage{cite}
+\RequirePackage{xurl}
+\RequirePackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  breaklinks=true,
+  linkcolor=MCMLinkColor,
+  citecolor=MCMNavy,
+  urlcolor=MCMNavy
+}
+\urlstyle{same}
+
+\endinput
